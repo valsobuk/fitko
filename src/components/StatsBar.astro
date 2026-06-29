@@ -1,0 +1,41 @@
+---
+import Container from './Container.astro';
+import Icon from './Icon.astro';
+
+const stats = [
+  { value: '500+', label: 'Spokojných členov', icon: 'users' },
+  { value: '15+', label: 'Skupinových lekcií', icon: 'calendar' },
+  { value: '4', label: 'Profesionálnych trénerov', icon: 'star' },
+  { value: '7', label: 'Dní v týždni otvorené', icon: 'clock' },
+];
+---
+
+<section class="relative -mt-16 z-10 pb-4 sm:-mt-20">
+  <Container>
+    <div class="group relative" data-animate="fade-up">
+      <div class="premium-shadow-sm opacity-90" aria-hidden="true"></div>
+      <div
+        class="premium-surface relative z-10 grid gap-4 p-6 sm:grid-cols-2 lg:grid-cols-4"
+      >
+      {
+        stats.map((stat, i) => (
+          <div
+            class:list={[
+              'flex items-center gap-4 rounded-xl p-3 transition-colors hover:bg-primary-50/50',
+              i < stats.length - 1 && 'lg:border-r lg:border-slate-100',
+            ]}
+          >
+            <div class="icon-box icon-box-sm shrink-0">
+              <Icon name={stat.icon} size={22} class="text-primary-600" />
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-primary-600">{stat.value}</p>
+              <p class="text-sm text-muted">{stat.label}</p>
+            </div>
+          </div>
+        ))
+      }
+      </div>
+    </div>
+  </Container>
+</section>

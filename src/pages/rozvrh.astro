@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { siteConfig } from '../config/site';
+import { schedule } from '../content/schedule';
+---
+
+<BaseLayout
+  title="Rozvrh hodín"
+  description="Týždenný rozvrh skupinových lekcií vo FitLab — HIIT, jóga, spinning, bootcamp a ďalšie."
+  path="/rozvrh"
+>
+  <PageHeader
+    title="Rozvrh hodín"
+    accent="hodín"
+    description="Prehľad skupinových lekcií. Rezervácia miest prebieha cez náš externý booking systém."
+  />
+
+  <Section>
+    <Container>
+      <div class="group relative" data-animate="fade-up">
+        <div class="premium-shadow" aria-hidden="true"></div>
+        <div class="premium-surface relative z-10 overflow-hidden p-0">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[700px] text-left text-sm">
+            <thead>
+              <tr class="bg-gradient-to-r from-primary-600 to-primary-500 text-white">
+                <th class="px-5 py-4 font-semibold">Čas</th>
+                <th class="px-5 py-4 font-semibold">Po</th>
+                <th class="px-5 py-4 font-semibold">Ut</th>
+                <th class="px-5 py-4 font-semibold">St</th>
+                <th class="px-5 py-4 font-semibold">Št</th>
+                <th class="px-5 py-4 font-semibold">Pi</th>
+                <th class="px-5 py-4 font-semibold">So</th>
+                <th class="px-5 py-4 font-semibold">Ne</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                schedule.map((row, i) => (
+                  <tr
+                    class:list={[
+                      'transition-colors hover:bg-primary-50/50',
+                      i % 2 === 0 ? 'bg-white/80' : 'bg-surface/80',
+                    ]}
+                  >
+                    <td class="px-5 py-4 font-bold text-primary-600">{row.time}</td>
+                    {[row.monday, row.tuesday, row.wednesday, row.thursday, row.friday, row.saturday, row.sunday].map(
+                      (cell) => (
+                        <td class="px-5 py-4">
+                          {cell === '—' ? (
+                            <span class="text-slate-300">—</span>
+                          ) : (
+                            <span class="inline-block rounded-full bg-primary-50 px-2.5 py-0.5 text-xs font-semibold text-primary-700">
+                              {cell}
+                            </span>
+                          )}
+                        </td>
+                      )
+                    )}
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        </div>
+      </div>
+      <p class="mt-6 text-sm text-muted" data-animate="fade-up">
+        Rozvrh je orientačný (placeholder). Aktuálny rozvrh a voľné miesta nájdeš v rezervačnom systéme.
+      </p>
+      <div class="mt-6" data-animate="fade-up">
+        <Button href={siteConfig.externalLinks.booking} external showArrow>
+          Rezervovať lekciu
+        </Button>
+      </div>
+    </Container>
+  </Section>
+
+  <CTABanner />
+</BaseLayout>

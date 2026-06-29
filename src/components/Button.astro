@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'outline' | 'white' | 'ghost' | 'accent';
+  external?: boolean;
+  showArrow?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  external = false,
+  showArrow = false,
+  class: className = '',
+} = Astro.props;
+
+const base =
+  'btn-shine inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0';
+
+const variants = {
+  primary:
+    'bg-primary-500 text-white shadow-lg shadow-primary-500/25 hover:bg-primary-600 hover:shadow-primary-500/40',
+  secondary:
+    'bg-primary-50 text-primary-700 hover:bg-primary-100',
+  outline:
+    'border-2 border-primary-500 text-primary-600 hover:bg-primary-500 hover:text-white',
+  white:
+    'bg-white text-primary-700 shadow-lg shadow-black/10 hover:bg-primary-50',
+  ghost:
+    'border-2 border-white/40 text-white hover:border-white hover:bg-white/10',
+  accent:
+    'bg-accent text-ink shadow-lg shadow-accent/30 hover:bg-accent-glow hover:shadow-accent/40',
+};
+
+const attrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<a href={href} class:list={[base, variants[variant], className]} {...attrs}>
+  <slot />
+  {showArrow && <Icon name="arrow" size={18} class="transition-transform group-hover:translate-x-0.5" />}
+</a>

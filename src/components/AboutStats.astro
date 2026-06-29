@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import type { AboutStat } from '../content/about';
+
+interface Props {
+  stats: AboutStat[];
+}
+
+const { stats } = Astro.props;
+---
+
+<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  {
+    stats.map((stat, i) => (
+      <div
+        class:list={['group relative', `delay-${(i % 3) + 1}`]}
+        data-animate="fade-up"
+      >
+        <div class="premium-shadow-sm" aria-hidden="true"></div>
+        <div class="premium-surface relative z-10 flex items-center gap-4 p-5">
+          <div class="icon-box icon-box-sm shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <Icon name={stat.icon} size={22} class="text-primary-600" />
+          </div>
+          <div class="accent-title flex-1">
+            <p class="font-display text-2xl font-bold text-primary-600">{stat.value}</p>
+            <p class="mt-0.5 text-sm text-muted">{stat.label}</p>
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</div>

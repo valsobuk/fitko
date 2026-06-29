@@ -1,0 +1,108 @@
+---
+import Container from './Container.astro';
+import Icon from './Icon.astro';
+import { siteConfig, navLinks } from '../config/site';
+
+const { contact, openingHours, externalLinks } = siteConfig;
+const fullAddress = `${contact.address.street}, ${contact.address.zip} ${contact.address.city}`;
+---
+
+<footer class="relative overflow-hidden bg-ink text-slate-300">
+  <div class="absolute inset-0 grid-pattern opacity-10"></div>
+  <div class="absolute -top-32 right-0 h-64 w-64 rounded-full bg-primary-500/10 blur-3xl"></div>
+
+  <Container class="relative py-14">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <img
+          src={siteConfig.logo}
+          alt={`${siteConfig.name} logo`}
+          width="200"
+          height="64"
+          class="mb-4 h-14 w-auto sm:h-16"
+        />
+        <p class="text-sm leading-relaxed">{siteConfig.description}</p>
+        <div class="mt-5 flex gap-3">
+          <a
+            href={externalLinks.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-slate-300 transition-all hover:bg-primary-500 hover:text-white"
+            aria-label="Instagram"
+          >
+            <Icon name="instagram" size={18} />
+          </a>
+          <a
+            href={externalLinks.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-slate-300 transition-all hover:bg-primary-500 hover:text-white"
+            aria-label="Facebook"
+          >
+            <Icon name="facebook" size={18} />
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Navigácia</h3>
+        <ul class="space-y-2.5">
+          {
+            navLinks.map((link) => (
+              <li>
+                <a href={link.href} class="text-sm transition-colors hover:text-white hover:underline">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Kontakt</h3>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-start gap-3">
+            <Icon name="phone" size={16} class="mt-0.5 shrink-0 text-primary-400" />
+            <a href={`tel:${contact.phone.replace(/\s/g, '')}`} class="hover:text-white">
+              {contact.phone}
+            </a>
+          </li>
+          <li class="flex items-start gap-3">
+            <Icon name="mail" size={16} class="mt-0.5 shrink-0 text-primary-400" />
+            <a href={`mailto:${contact.email}`} class="hover:text-white">
+              {contact.email}
+            </a>
+          </li>
+          <li class="flex items-start gap-3">
+            <Icon name="map" size={16} class="mt-0.5 shrink-0 text-primary-400" />
+            <a href={externalLinks.googleMaps} target="_blank" rel="noopener noreferrer" class="hover:text-white">
+              {fullAddress}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="mb-4 text-sm font-bold uppercase tracking-wider text-white">Otváracie hodiny</h3>
+        <ul class="space-y-3 text-sm">
+          {
+            openingHours.map((item) => (
+              <li class="flex items-start gap-3">
+                <Icon name="clock" size={16} class="mt-0.5 shrink-0 text-primary-400" />
+                <div>
+                  <span class="block font-medium text-white">{item.days}</span>
+                  <span>{item.hours}</span>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-slate-700/80 pt-6 text-center text-sm">
+      <p>&copy; {new Date().getFullYear()} {siteConfig.name}. Všetky práva vyhradené.</p>
+    </div>
+  </Container>
+</footer>

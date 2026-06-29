@@ -1,0 +1,214 @@
+---
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { siteConfig } from '../config/site';
+import {
+  membershipPlans,
+  discounts,
+  sharedFeatures,
+  registrationFee,
+} from '../content/memberships';
+
+const plansJson = JSON.stringify(membershipPlans);
+const discountsJson = JSON.stringify(discounts);
+---
+
+<div class="pricing-selector group relative" data-animate="fade-up">
+  <div class="premium-shadow" aria-hidden="true"></div>
+  <div class="premium-surface relative z-10 p-6 sm:p-8">
+    <div class="mb-8">
+      <h2 class="accent-title font-display text-2xl font-bold">Vyber si členstvo</h2>
+      <p class="mt-2 text-muted">Klikni na typ členstva a prípadne zľavu — cena sa prepočíta automaticky.</p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-3" id="plan-options" role="radiogroup" aria-label="Typ členstva">
+      {
+        membershipPlans.map((plan) => (
+          <button
+            type="button"
+            class:list={[
+              'plan-option relative rounded-2xl border-2 p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md',
+              plan.highlighted
+                ? 'border-primary-200 bg-primary-50/50'
+                : 'border-slate-200 bg-white hover:border-primary-200',
+            ]}
+            data-plan={plan.id}
+            data-price={plan.price}
+            data-name={plan.name}
+            data-period={plan.periodLabel}
+            data-per-month={plan.pricePerMonth}
+            data-savings={plan.savings ?? ''}
+            aria-pressed={plan.highlighted ? 'true' : 'false'}
+          >
+            {plan.highlighted && (
+              <span class="absolute -top-3 left-4 inline-flex items-center gap-1 rounded-full bg-primary-500 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                <Icon name="star" size={10} />
+                Obľúbené
+              </span>
+            )}
+            <span class="text-sm font-semibold text-primary-600">{plan.name}</span>
+            <p class="mt-2 text-3xl font-bold text-ink">
+              {plan.price} €
+            </p>
+            <p class="text-xs text-muted">{plan.periodLabel}</p>
+            {plan.savings && (
+              <p class="mt-2 text-xs font-medium text-primary-600">{plan.savings}</p>
+            )}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="mt-8">
+      <p class="mb-3 text-sm font-semibold text-ink">Zľavy (voliteľné)</p>
+      <div class="flex flex-wrap gap-3" id="discount-options" role="group" aria-label="Zľavy">
+        {
+          discounts.map((discount) => (
+            <button
+              type="button"
+              class="discount-option rounded-full border-2 border-slate-200 px-4 py-2 text-sm font-medium text-muted transition-all hover:border-primary-300"
+              data-discount={discount.id}
+              data-percent={discount.percent}
+              data-name={discount.name}
+              aria-pressed="false"
+            >
+              {discount.name} −{discount.percent} %
+            </button>
+          ))
+        }
+      </div>
+      <p class="mt-2 text-xs text-muted">Zľavy sa nevzájomne sčítavajú. Uplatní sa len jedna.</p>
+    </div>
+
+    <div class="mt-8 rounded-2xl bg-gradient-to-br from-primary-600 to-primary-500 p-6 text-white sm:p-8">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-sm font-medium text-primary-100">Tvoja cena</p>
+          <p class="mt-1 text-sm text-primary-200" id="price-plan-label">3-mesačné členstvo</p>
+          <div class="mt-3 flex items-end gap-3">
+            <span class="text-5xl font-bold leading-none" id="price-final">129 €</span>
+            <span class="mb-1 text-sm text-primary-200 line-through hidden" id="price-original"></span>
+          </div>
+          <p class="mt-2 text-sm text-primary-100" id="price-per-month">≈ 43 € / mesiac</p>
+          <p class="mt-1 text-xs text-primary-200 hidden" id="price-discount-note"></p>
+          <p class="mt-3 text-xs text-primary-200">
+            + registračný poplatok {registrationFee.price} € (len pri prvom členstve)
+          </p>
+        </div>
+        <Button href={siteConfig.externalLinks.membership} external variant="white" showArrow class="shrink-0">
+          Objednať členstvo
+        </Button>
+      </div>
+    </div>
+
+    <div class="mt-8 border-t border-slate-200/80 pt-8">
+      <p class="mb-4 text-sm font-semibold text-ink">V cene členstva</p>
+      <ul class="grid gap-2.5 sm:grid-cols-2">
+        {
+          sharedFeatures.map((feature) => (
+            <li class="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 px-4 py-3 text-sm leading-snug text-ink">
+              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-100">
+                <Icon name="check" size={12} class="text-primary-600" />
+              </span>
+              <span>{feature}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ plansJson, discountsJson, registrationFee }}>
+  const plans = JSON.parse(plansJson);
+  const discountList = JSON.parse(discountsJson);
+
+  let selectedPlan = plans.find((p) => p.highlighted) ?? plans[0];
+  let selectedDiscount = null;
+
+  const planButtons = document.querySelectorAll('.plan-option');
+  const discountButtons = document.querySelectorAll('.discount-option');
+  const priceFinal = document.getElementById('price-final');
+  const priceOriginal = document.getElementById('price-original');
+  const pricePlanLabel = document.getElementById('price-plan-label');
+  const pricePerMonth = document.getElementById('price-per-month');
+  const priceDiscountNote = document.getElementById('price-discount-note');
+
+  function formatPrice(amount) {
+    return `${Math.round(amount)} €`;
+  }
+
+  function updatePrice() {
+    const base = selectedPlan.price;
+    const percent = selectedDiscount?.percent ?? 0;
+    const final = base * (1 - percent / 100);
+    const perMonth = selectedPlan.pricePerMonth * (1 - percent / 100);
+
+    pricePlanLabel.textContent = `${selectedPlan.name} členstvo`;
+    priceFinal.textContent = formatPrice(final);
+    pricePerMonth.textContent = `≈ ${perMonth.toFixed(perMonth % 1 ? 2 : 0)} € / mesiac`;
+
+    if (percent > 0) {
+      priceOriginal.textContent = formatPrice(base);
+      priceOriginal.classList.remove('hidden');
+      priceDiscountNote.textContent = `Vrátane ${selectedDiscount.name.toLowerCase()} (−${percent} %)`;
+      priceDiscountNote.classList.remove('hidden');
+    } else {
+      priceOriginal.classList.add('hidden');
+      priceDiscountNote.classList.add('hidden');
+    }
+  }
+
+  function setActivePlan(btn) {
+    planButtons.forEach((b) => {
+      const active = b === btn;
+      b.setAttribute('aria-pressed', String(active));
+      b.classList.toggle('border-primary-500', active);
+      b.classList.toggle('bg-primary-50', active);
+      b.classList.toggle('ring-2', active);
+      b.classList.toggle('ring-primary-200', active);
+      b.classList.toggle('border-slate-200', !active);
+      b.classList.toggle('bg-white', !active);
+    });
+
+    selectedPlan = plans.find((p) => p.id === btn.dataset.plan);
+    updatePrice();
+  }
+
+  function setActiveDiscount(btn) {
+    const isSame = selectedDiscount?.id === btn?.dataset?.discount;
+
+    discountButtons.forEach((b) => {
+      b.setAttribute('aria-pressed', 'false');
+      b.classList.remove('border-primary-500', 'bg-primary-50', 'text-primary-700');
+      b.classList.add('border-slate-200', 'text-muted');
+    });
+
+    if (isSame || !btn) {
+      selectedDiscount = null;
+    } else {
+      selectedDiscount = discountList.find((d) => d.id === btn.dataset.discount);
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.add('border-primary-500', 'bg-primary-50', 'text-primary-700');
+      btn.classList.remove('border-slate-200', 'text-muted');
+    }
+
+    updatePrice();
+  }
+
+  planButtons.forEach((btn) => {
+    btn.addEventListener('click', () => setActivePlan(btn));
+  });
+
+  const defaultPlan = document.querySelector('.plan-option[aria-pressed="true"]') ?? planButtons[0];
+  if (defaultPlan) setActivePlan(defaultPlan);
+
+  discountButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const isActive = selectedDiscount?.id === btn.dataset.discount;
+      setActiveDiscount(isActive ? null : btn);
+    });
+  });
+
+  updatePrice();
+</script>

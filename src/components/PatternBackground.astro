@@ -1,0 +1,26 @@
+---
+interface Props {
+  variant?: 'light' | 'hero';
+  class?: string;
+}
+
+const { variant = 'light', class: className = '' } = Astro.props;
+---
+
+<div class:list={['pointer-events-none absolute inset-0', className]} aria-hidden="true">
+  {
+    variant === 'hero' ? (
+      <>
+        <div class="hero-mesh absolute inset-0"></div>
+        <div class="hero-dot-pattern absolute inset-0 opacity-60"></div>
+        <div class="hero-grid-pattern absolute inset-0 opacity-50"></div>
+      </>
+    ) : (
+      <>
+        <div class="section-muted-mesh absolute inset-0"></div>
+        <div class="section-dot-pattern absolute inset-0 opacity-60"></div>
+        <div class="section-grid-pattern absolute inset-0 opacity-50"></div>
+      </>
+    )
+  }
+</div>

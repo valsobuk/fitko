@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import PatternBackground from '../components/PatternBackground.astro';
+---
+
+<BaseLayout
+  title="Stránka nenájdená"
+  description="Požadovaná stránka neexistuje. Vráť sa na domovskú stránku FitLab."
+  path="/404"
+>
+  <section class="relative overflow-hidden bg-white py-28">
+    <PatternBackground />
+    <Container class="relative text-center">
+      <div class="group relative mx-auto mb-6 inline-block">
+        <div class="premium-shadow-sm" aria-hidden="true"></div>
+        <div class="premium-surface relative z-10 flex h-20 w-20 items-center justify-center p-0 animate-float-slow">
+          <Icon name="dumbbell" size={36} class="text-primary-600" />
+        </div>
+      </div>
+      <p class="text-7xl font-bold text-gradient">404</p>
+      <h1 class="accent-title mx-auto mt-4 max-w-xs text-3xl font-bold">Stránka nenájdená</h1>
+      <p class="mx-auto mt-4 max-w-md text-muted">
+        Ospravedlňujeme sa, ale táto stránka neexistuje alebo bola presunutá. Skús sa vrátiť na domov.
+      </p>
+      <div class="mt-8">
+        <Button href="/" showArrow>Späť na domov</Button>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

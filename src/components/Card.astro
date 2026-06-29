@@ -1,0 +1,36 @@
+---
+import PremiumCard from './PremiumCard.astro';
+
+interface Props {
+  class?: string;
+  innerClass?: string;
+  highlighted?: boolean;
+  variant?: 'flat' | 'elevated';
+}
+
+const { class: className = '', innerClass = '', highlighted = false, variant = 'elevated' } = Astro.props;
+---
+
+{
+  variant === 'elevated' ? (
+    <PremiumCard
+      class:list={['h-full', className]}
+      highlighted={highlighted}
+      innerClass:list={['flex flex-col', innerClass]}
+    >
+      <slot />
+    </PremiumCard>
+  ) : (
+    <div
+      class:list={[
+        'rounded-2xl border bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg',
+        highlighted
+          ? 'border-primary-400 bg-gradient-to-b from-primary-50/80 to-white shadow-primary-500/10 ring-2 ring-primary-200'
+          : 'border-slate-200/80 hover:border-primary-200',
+        className,
+      ]}
+    >
+      <slot />
+    </div>
+  )
+}

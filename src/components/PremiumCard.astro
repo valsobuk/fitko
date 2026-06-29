@@ -1,0 +1,29 @@
+---
+interface Props {
+  class?: string;
+  innerClass?: string;
+  highlighted?: boolean;
+  padding?: boolean;
+}
+
+const {
+  class: className = '',
+  innerClass = '',
+  highlighted = false,
+  padding = true,
+} = Astro.props;
+---
+
+<div class:list={['group relative', className]}>
+  <div class="premium-shadow" aria-hidden="true"></div>
+  <div
+    class:list={[
+      'premium-surface relative z-10 h-full',
+      padding && 'p-6',
+      highlighted && 'border-primary-300/80 bg-gradient-to-b from-primary-50/90 to-white ring-2 ring-primary-200/80',
+      innerClass,
+    ]}
+  >
+    <slot />
+  </div>
+</div>

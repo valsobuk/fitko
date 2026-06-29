@@ -1,0 +1,59 @@
+---
+import Card from './Card.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { siteConfig } from '../config/site';
+import type { MembershipPlan } from '../content/memberships';
+import { sharedFeatures } from '../content/memberships';
+
+interface Props {
+  plan: MembershipPlan;
+  index?: number;
+  compact?: boolean;
+}
+
+const { plan, index = 0, compact = false } = Astro.props;
+const delay = `delay-${Math.min(index + 1, 6)}`;
+---
+
+<Card highlighted={plan.highlighted} class:list={['flex h-full flex-col', delay]} data-animate="fade-up">
+  {
+    plan.highlighted && (
+      <span class="mb-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-gradient-to-r from-primary-500 to-primary-600 px-3 py-1 text-xs font-bold text-white shadow-sm">
+        <Icon name="star" size={12} />
+        Najobľúbenejšie
+      </span>
+    )
+  }
+  <div class="accent-title">
+    <h3 class="font-display text-xl font-bold">{plan.name}</h3>
+  </div>
+  <p class="mt-2 text-sm text-muted">{plan.description}</p>
+  <div class="mt-5 border-b border-slate-100 pb-5">
+    <span class="text-4xl font-bold text-gradient">{plan.price} €</span>
+    <span class="text-muted"> / {plan.periodLabel}</span>
+    <p class="mt-1 text-sm text-primary-600">≈ {plan.pricePerMonth % 1 ? plan.pricePerMonth.toFixed(2) : plan.pricePerMonth} € / mesiac</p>
+    {plan.savings && <p class="mt-1 text-xs font-medium text-muted">{plan.savings}</p>}
+  </div>
+  {
+    !compact && (
+      <ul class="mt-5 flex-1 space-y-3">
+        {
+          sharedFeatures.slice(0, 4).map((feature) => (
+            <li class="flex items-start gap-2.5 text-sm text-muted">
+              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-50">
+                <Icon name="check" size={12} class="text-primary-600" />
+              </span>
+              {feature}
+            </li>
+          ))
+        }
+      </ul>
+    )
+  }
+  <div class:list={['mt-6', compact && 'mt-auto']}>
+    <Button href="/cennik" variant={plan.highlighted ? 'primary' : 'outline'} class="w-full" showArrow>
+      {compact ? 'Zistiť cenu' : 'Vybrať a objednať'}
+    </Button>
+  </div>
+</Card>

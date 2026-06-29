@@ -1,0 +1,103 @@
+---
+import Container from './Container.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { siteConfig } from '../config/site';
+
+interface Props {
+  kicker?: string;
+  headline: string;
+  accent: string;
+  subtitle: string;
+  image?: string;
+  imageAlt?: string;
+  showCTA?: boolean;
+}
+
+const {
+  kicker = siteConfig.tagline,
+  headline,
+  accent,
+  subtitle,
+  image = '/Gemini_Generated_Image_zblf1fzblf1fzblf.png',
+  imageAlt = 'FitLab fitness centrum',
+  showCTA = true,
+} = Astro.props;
+---
+
+<section class="hero-section relative min-h-[88vh] overflow-hidden bg-ink text-white">
+  <img
+    src={image}
+    alt={imageAlt}
+    width="1920"
+    height="1080"
+    class="hero-image absolute inset-0 h-full w-full object-cover"
+    fetchpriority="high"
+  />
+
+  <div
+    class="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/75 to-transparent sm:from-ink/90 sm:via-ink/55 sm:to-transparent lg:from-ink/88 lg:via-ink/35 lg:to-transparent"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/20 sm:hidden"
+    aria-hidden="true"
+  >
+  </div>
+
+  <Container class="relative z-10 flex min-h-[88vh] items-center py-20 sm:py-24">
+    <div class="max-w-xl lg:max-w-2xl">
+      <p class="hero-enter mb-5 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-black/25 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-accent-glow backdrop-blur-sm">
+        <Icon name="zap" size={14} class="text-accent" />
+        {kicker}
+      </p>
+
+      <h1 class="hero-enter hero-enter-delay-1 font-display uppercase leading-[0.95] tracking-tight">
+        <span class="block text-[clamp(2.5rem,6vw,4.25rem)] font-extrabold text-white">
+          {headline}
+        </span>
+        <span class="hero-headline-accent mt-1 block text-[clamp(3rem,8vw,5.5rem)] font-extrabold">
+          {accent}
+        </span>
+      </h1>
+
+      <p class="hero-enter hero-enter-delay-2 mt-6 max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg">
+        {subtitle}
+      </p>
+
+      {
+        showCTA && (
+          <div class="hero-enter hero-enter-delay-3 mt-8 flex flex-wrap items-center gap-4">
+            <Button href={siteConfig.externalLinks.booking} external variant="accent" showArrow class="px-7 py-3.5 text-base font-bold">
+              Rezervovať vstup
+            </Button>
+            <Button href="/kontakt" variant="ghost" class="px-7 py-3.5 text-base font-bold">
+              Kontakt
+            </Button>
+          </div>
+        )
+      }
+    </div>
+  </Container>
+</section>
+
+<style>
+  .hero-image {
+    object-position: 78% center;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-image {
+      object-position: 88% center;
+    }
+  }
+
+  .hero-headline-accent {
+    background: linear-gradient(135deg, #56b8e8 0%, #2aa3db 45%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 40px rgba(42, 163, 219, 0.25));
+  }
+</style>

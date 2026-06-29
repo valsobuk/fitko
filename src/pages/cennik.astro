@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import Container from '../components/Container.astro';
+import Card from '../components/Card.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import PricingSelector from '../components/PricingSelector.astro';
+import Icon from '../components/Icon.astro';
+import CTABanner from '../components/CTABanner.astro';
+import {
+  membershipFAQ,
+  oneTimeEntry,
+  registrationFee,
+  discounts,
+} from '../content/memberships';
+---
+
+<BaseLayout
+  title="Cenník členstiev"
+  description="Cenník FitLab — mesačné, 3-mesačné a ročné členstvo. Študentské a ZŤP zľavy, jednorazový vstup a interaktívny prehľad cien."
+  path="/cennik"
+>
+  <PageHeader
+    title="Cenník členstiev"
+    accent="členstiev"
+    description="Transparentné ceny bez skrytých poplatkov. Vyklikaj si členstvo a zisti presnú cenu vrátane zliav."
+  />
+
+  <Section>
+    <Container>
+      <PricingSelector />
+    </Container>
+  </Section>
+
+  <Section variant="muted">
+    <Container>
+      <SectionTitle
+        label="Ďalšie info"
+        title="Jednorazové vstupy a zľavy"
+        description="Prehľad jednorazových poplatkov a zliav, na ktoré môžeš mať nárok."
+      />
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <Card data-animate="fade-up">
+          <div class="icon-box icon-box-sm mb-4">
+            <Icon name="card" size={20} class="text-primary-600" />
+          </div>
+          <div class="accent-title"><h3 class="font-display font-bold">{oneTimeEntry.name}</h3></div>
+          <p class="mt-2 text-3xl font-bold text-primary-600">{oneTimeEntry.price} €</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{oneTimeEntry.description}</p>
+        </Card>
+
+        <Card class="delay-2" data-animate="fade-up">
+          <div class="icon-box icon-box-sm mb-4">
+            <Icon name="zap" size={20} class="text-primary-600" />
+          </div>
+          <div class="accent-title"><h3 class="font-display font-bold">{registrationFee.name}</h3></div>
+          <p class="mt-2 text-3xl font-bold text-primary-600">{registrationFee.price} €</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{registrationFee.description}</p>
+        </Card>
+
+        {
+          discounts.map((discount, i) => (
+            <Card class:list={[`delay-${i + 3}`]} data-animate="fade-up">
+              <div class="icon-box icon-box-sm mb-4">
+                <Icon name={discount.id === 'ztp' ? 'heart' : 'star'} size={20} class="text-primary-600" />
+              </div>
+              <div class="accent-title"><h3 class="font-display font-bold">{discount.name}</h3></div>
+              <p class="mt-2 text-3xl font-bold text-primary-600">−{discount.percent} %</p>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{discount.description}</p>
+            </Card>
+          ))
+        }
+      </div>
+      <p class="mt-6 text-center text-sm text-muted" data-animate="fade-up">
+        Ceny sú orientačné (placeholder). Finálnu cenu overíš pri objednávke v online systéme.
+      </p>
+    </Container>
+  </Section>
+
+  <Section>
+    <Container>
+      <SectionTitle
+        label="FAQ"
+        title="Často kladené otázky"
+        description="Odpovede na najčastejšie otázky o členstvách."
+      />
+      <div class="mt-10 space-y-4">
+        {
+          membershipFAQ.map((item, i) => (
+            <Card class:list={[`delay-${i + 1}`]} data-animate="fade-up">
+              <div class="flex gap-4">
+                <div class="icon-box icon-box-sm mt-0.5 shrink-0">
+                  <Icon name="quote" size={18} class="text-primary-600" />
+                </div>
+                <div>
+                  <div class="accent-title"><h3 class="font-display font-bold">{item.question}</h3></div>
+                  <p class="mt-2 text-sm leading-relaxed text-muted">{item.answer}</p>
+                </div>
+              </div>
+            </Card>
+          ))
+        }
+      </div>
+    </Container>
+  </Section>
+
+  <CTABanner
+    title="Vyber si členstvo ešte dnes"
+    description="Klikni na Objednať členstvo a dokonči proces v našom externom systéme."
+  />
+</BaseLayout>

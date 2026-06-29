@@ -1,0 +1,86 @@
+---
+import Icon from './Icon.astro';
+import type { Trainer } from '../content/trainers';
+
+interface Props {
+  trainer: Trainer;
+  index?: number;
+  variant?: 'compact' | 'full';
+}
+
+const { trainer, index = 0, variant = 'full' } = Astro.props;
+const delay = `delay-${Math.min(index + 1, 6)}`;
+const isCompact = variant === 'compact';
+---
+
+<article
+  class:list={['trainer-card group relative flex h-full flex-col', delay]}
+  data-animate="fade-up"
+>
+  <div
+    class:list={[
+      'pointer-events-none absolute -right-2 top-6 z-0 w-full rounded-3xl bg-gradient-to-br from-primary-200/70 to-primary-100/40 transition-all duration-500 group-hover:-right-1 group-hover:top-4',
+      isCompact ? 'bottom-6' : 'bottom-8',
+    ]}
+    aria-hidden="true"
+  >
+  </div>
+
+  <div
+    class:list={[
+      'relative z-10 flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-md transition-all duration-500 group-hover:-translate-y-1 group-hover:border-primary-300/60 group-hover:shadow-xl group-hover:shadow-primary-500/15',
+    ]}
+  >
+    <div class:list={['relative overflow-hidden', isCompact ? 'aspect-[4/5]' : 'aspect-[3/4]']}>
+      <img
+        src={trainer.image}
+        alt={`Fotografia trénera ${trainer.name}`}
+        width="400"
+        height="500"
+        class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]"
+        loading="lazy"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent opacity-80"></div>
+
+      <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+        <span class="inline-flex items-center gap-1.5 rounded-lg bg-ink/75 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
+          <Icon name="star" size={11} class="text-accent-glow" />
+          {trainer.role}
+        </span>
+        <span class="font-display text-3xl font-extrabold leading-none text-white/20">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+      </div>
+    </div>
+
+    <div class:list={['flex flex-1 flex-col', isCompact ? 'p-4' : 'p-5 sm:p-6']}>
+      <div class="border-l-[3px] border-accent pl-3">
+        <h3 class:list={['font-display font-bold text-ink', isCompact ? 'text-lg' : 'text-xl sm:text-2xl']}>
+          {trainer.name}
+        </h3>
+        <p class="mt-1 flex items-start gap-1.5 text-sm font-medium text-primary-600">
+          <Icon name="dumbbell" size={14} class="mt-0.5 shrink-0 text-primary-400" />
+          <span>{trainer.specialization}</span>
+        </p>
+      </div>
+
+      <p
+        class:list={[
+          'mt-4 text-sm leading-relaxed text-muted',
+          isCompact ? 'line-clamp-2' : 'line-clamp-3 sm:line-clamp-4',
+        ]}
+      >
+        {trainer.bio}
+      </p>
+
+      <div class="mt-auto flex items-center justify-between border-t border-slate-100 pt-4">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">FitLab tím</span>
+        <span
+          class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-50 text-primary-600 ring-1 ring-primary-100 transition-all duration-300 group-hover:bg-primary-500 group-hover:text-white group-hover:ring-primary-500"
+        >
+          <Icon name="arrow" size={15} />
+        </span>
+      </div>
+    </div>
+  </div>
+</article>

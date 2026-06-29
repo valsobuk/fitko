@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import Container from '../components/Container.astro';
+import Card from '../components/Card.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { siteConfig } from '../config/site';
+
+const { contact, openingHours, externalLinks } = siteConfig;
+const fullAddress = `${contact.address.street}, ${contact.address.zip} ${contact.address.city}`;
+const mapsEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(fullAddress)}&output=embed`;
+
+const contactItems = [
+  {
+    icon: 'map',
+    title: 'Adresa',
+    href: externalLinks.googleMaps,
+    external: true,
+    value: fullAddress,
+  },
+  {
+    icon: 'phone',
+    title: 'Telefón',
+    href: `tel:${contact.phone.replace(/\s/g, '')}`,
+    external: false,
+    value: contact.phone,
+  },
+  {
+    icon: 'mail',
+    title: 'Email',
+    href: `mailto:${contact.email}`,
+    external: false,
+    value: contact.email,
+  },
+];
+---
+
+<BaseLayout
+  title="Kontakt"
+  description="Kontaktuj FitLab — adresa, telefón, email, otváracie hodiny a kontaktný formulár."
+  path="/kontakt"
+>
+  <PageHeader
+    title="Kontakt"
+    description="Máš otázku? Napíš nám, zavolaj alebo sa zastav priamo vo fitku."
+  />
+
+  <Section>
+    <Container>
+      <div class="grid gap-5 sm:grid-cols-3">
+        {
+          contactItems.map((item, i) => (
+            <Card class:list={[`delay-${i + 1}`, 'h-full']} innerClass="flex items-start gap-4" data-animate="fade-up">
+              <div class="icon-box icon-box-sm shrink-0">
+                <Icon name={item.icon} size={20} class="text-primary-600" />
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="accent-title font-display text-base font-bold">{item.title}</h3>
+                <a
+                  href={item.href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  class="mt-2 block text-sm leading-relaxed text-muted transition-colors hover:text-primary-600"
+                >
+                  {item.value}
+                </a>
+              </div>
+            </Card>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 grid gap-8 lg:grid-cols-2 lg:items-start">
+        <div class="space-y-6">
+          <Card data-animate="fade-up">
+            <h2 class="accent-title font-display text-lg font-bold">Otváracie hodiny</h2>
+            <ul class="mt-4 space-y-3 text-sm">
+              {
+                openingHours.map((item) => (
+                  <li class="flex justify-between gap-4 border-b border-slate-100 pb-3 last:border-0">
+                    <span class="font-medium text-ink">{item.days}</span>
+                    <span class="shrink-0 text-muted">{item.hours}</span>
+                  </li>
+                ))
+              }
+            </ul>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <Button href={externalLinks.booking} external variant="secondary" showArrow>
+                Rezervovať
+              </Button>
+              <Button href={externalLinks.googleBusiness} external variant="outline">
+                Google profil
+              </Button>
+            </div>
+          </Card>
+
+          <Card data-animate="fade-up" class="delay-2">
+            <h2 class="accent-title font-display text-lg font-bold">Napíš nám</h2>
+            <p class="mt-2 text-sm text-muted">Odpovieme ti čo najskôr.</p>
+            <div class="mt-5">
+              <ContactForm />
+            </div>
+          </Card>
+        </div>
+
+        <div class="group relative lg:sticky lg:top-24" data-animate="fade-up">
+          <div class="premium-shadow" aria-hidden="true"></div>
+          <div class="premium-surface relative z-10 overflow-hidden p-0">
+            <iframe
+              title="Mapa — poloha FitLab"
+              src={mapsEmbedUrl}
+              width="100%"
+              height="500"
+              class="block min-h-[360px] w-full sm:min-h-[420px] lg:min-h-[560px]"
+              style="border:0;"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </Section>
+</BaseLayout>

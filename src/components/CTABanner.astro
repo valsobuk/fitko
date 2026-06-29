@@ -1,0 +1,47 @@
+---
+import Container from './Container.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import PatternBackground from './PatternBackground.astro';
+import { siteConfig } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Pripravený na prvý tréning?',
+  description = 'Rezervuj si vstup online alebo nás kontaktuj. Tešíme sa na teba vo FitLab.',
+} = Astro.props;
+---
+
+<section class="relative overflow-hidden py-20">
+  <div class="absolute inset-0 bg-gradient-to-r from-primary-600 via-primary-500 to-primary-600"></div>
+  <PatternBackground variant="hero" />
+  <div class="absolute -left-10 top-1/2 h-40 w-40 -translate-y-1/2 rounded-full bg-accent/20 blur-3xl"></div>
+  <div class="absolute -right-10 top-1/2 h-40 w-40 -translate-y-1/2 rounded-full bg-white/10 blur-3xl"></div>
+
+  <Container class="relative">
+    <div
+      class="flex flex-col items-center gap-8 rounded-3xl border border-white/15 bg-white/5 p-8 text-center backdrop-blur-sm md:flex-row md:text-left"
+      data-animate="fade-up"
+    >
+      <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/15">
+        <Icon name="zap" size={32} class="text-accent-glow" />
+      </div>
+      <div class="flex-1">
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">{title}</h2>
+        <p class="mt-2 text-primary-100">{description}</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4">
+        <Button href={siteConfig.externalLinks.booking} external variant="white" showArrow>
+          Rezervovať
+        </Button>
+        <Button href="/kontakt" variant="ghost">
+          Kontakt
+        </Button>
+      </div>
+    </div>
+  </Container>
+</section>

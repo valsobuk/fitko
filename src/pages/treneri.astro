@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Section from '../components/Section.astro';
+import Container from '../components/Container.astro';
+import TrainerCard from '../components/TrainerCard.astro';
+import CTABanner from '../components/CTABanner.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { siteConfig } from '../config/site';
+import { trainers } from '../content/trainers';
+---
+
+<BaseLayout
+  title="Tréneri"
+  description="Spoznaj tím profesionálnych trénerov vo FitLab. Silový tréning, HIIT, jóga a osobné plány."
+  path="/treneri"
+>
+  <PageHeader
+    title="Náš tím trénerov"
+    accent="trénerov"
+    description="Skúsení profesionáli, ktorí ti pomôžu dosiahnuť tvoje fitness ciele bezpečne a efektívne."
+  />
+
+  <Section>
+    <Container>
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4">
+        {trainers.map((trainer, i) => <TrainerCard trainer={trainer} index={i} variant="full" />)}
+      </div>
+      <div class="group relative mt-12" data-animate="fade-up">
+        <div class="premium-shadow" aria-hidden="true"></div>
+        <div class="premium-surface relative z-10 bg-gradient-to-br from-primary-50/80 to-white p-8 text-center">
+        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-100 ring-1 ring-primary-200/60">
+          <Icon name="target" size={28} class="text-primary-600" />
+        </div>
+        <h2 class="accent-title mx-auto max-w-md text-left font-display text-xl font-bold sm:text-center sm:border-l-0 sm:pl-0">Chceš trénovať s osobným trénerom?</h2>
+        <p class="mx-auto mt-3 max-w-xl text-muted">
+          Rezervuj si úvodnú konzultáciu online. Tréner ti pripraví plán na mieru.
+        </p>
+        <div class="mt-6">
+          <Button href={siteConfig.externalLinks.booking} external showArrow>
+            Rezervovať konzultáciu
+          </Button>
+        </div>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <CTABanner />
+</BaseLayout>

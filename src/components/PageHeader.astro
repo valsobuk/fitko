@@ -1,0 +1,70 @@
+---
+import Container from './Container.astro';
+import PatternBackground from './PatternBackground.astro';
+import { navLinks } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  accent?: string;
+}
+
+const { title, description, accent } = Astro.props;
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const navLabel = navLinks.find((link) => link.href === currentPath)?.label;
+
+const words = title.trim().split(/\s+/);
+let mainText: string | null = null;
+let accentText: string;
+
+if (accent) {
+  const idx = title.lastIndexOf(accent);
+  mainText = idx > 0 ? title.slice(0, idx).trim() : null;
+  accentText = accent;
+} else if (words.length > 1) {
+  mainText = words.slice(0, -1).join(' ');
+  accentText = words[words.length - 1]!;
+} else {
+  accentText = title;
+}
+
+const watermarkText = navLabel ?? title;
+---
+
+<section class="page-header relative overflow-hidden border-b border-ink/10 bg-white">
+  <PatternBackground />
+  <div class="page-header-glow absolute -left-16 top-0 h-48 w-48 rounded-full bg-primary-50 blur-3xl"></div>
+
+  <p
+    class="page-header-watermark pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 select-none font-display font-extrabold uppercase leading-none text-slate-200 sm:right-6 sm:block lg:right-8"
+    aria-hidden="true"
+  >
+    {watermarkText}
+  </p>
+
+  <Container class="relative py-8 sm:py-10">
+    <div class="page-header-enter relative z-10 max-w-3xl">
+      <h1 class="font-display text-[2.75rem] font-extrabold leading-[1.05] tracking-tight sm:text-[3.25rem] lg:text-[3.75rem]">
+        {
+          mainText ? (
+            <>
+              <span class="text-ink">{mainText}</span>{' '}
+              <span class="bg-gradient-to-r from-primary-700 via-primary-500 to-accent bg-clip-text font-extrabold text-transparent">
+                {accentText}
+              </span>
+            </>
+          ) : (
+            <span class="bg-gradient-to-r from-primary-700 via-primary-500 to-accent bg-clip-text font-extrabold text-transparent">
+              {title}
+            </span>
+          )
+        }
+      </h1>
+
+      <p class="mt-4 max-w-lg text-base leading-relaxed text-muted sm:mt-5 sm:text-lg">
+        {description}
+      </p>
+    </div>
+  </Container>
+</section>
